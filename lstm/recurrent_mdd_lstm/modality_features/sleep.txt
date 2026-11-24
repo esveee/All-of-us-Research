@@ -1,0 +1,6 @@
+sleep_minutes
+sleep_deep_pct
+sleep_light_pct
+sleep_rem_pct
+sleep_wake_minutes
+sleep_efficiency

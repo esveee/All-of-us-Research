@@ -1,0 +1,4 @@
+steps
+lightly_active_minutes
+fairly_active_minutes
+very_active_minutes

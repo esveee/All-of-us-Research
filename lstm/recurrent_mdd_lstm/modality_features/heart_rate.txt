@@ -1,0 +1,4 @@
+hr_mean_bpm
+hr_sd_bpm
+hr_p10_bpm
+hr_p90_bpm

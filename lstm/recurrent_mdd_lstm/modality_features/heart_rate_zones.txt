@@ -1,0 +1,3 @@
+hr_zone_fat_burn_minutes
+hr_zone_cardio_minutes
+hr_zone_peak_minutes

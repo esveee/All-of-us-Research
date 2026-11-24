@@ -1,0 +1,73 @@
+{
+  "_comment": "Grouping rules for the extra demographics. label_groups (used by mdd_cohort_exploration.ipynb) map raw AoU answer labels to groups: each rule is [group, regex on the lower-cased label] and the first match wins. model_features (used by elasticnet_mdd_windows.ipynb) build the model columns from cohort/extra_demographics.parquet: sources are tried in order (as of index, then any date); levels map groups to model levels and anything else, including no answer, becomes 'other'. A feature without levels is continuous; its remaining gaps are mean-imputed within each training fold.",
+  "uninformative": "none indicated|prefer not|none of these|don.?t know|not sure|skip|no matching concept",
+  "label_groups": {
+    "race": [
+      ["White", "white"],
+      ["Black", "black"],
+      ["Asian", "asian"],
+      ["Other or multiple", "more than one|another|middle eastern|hawaiian|pacific|american indian|alaska"]
+    ],
+    "ethnicity": [
+      ["Non-Hispanic", "not hispanic"],
+      ["Hispanic", "hispanic"]
+    ],
+    "education": [
+      ["High school or less", "never attended|one through four|five through eight|nine through eleven|twelve or ged"],
+      ["Some college", "college one to three"],
+      ["College graduate+", "college graduate|advanced degree"]
+    ],
+    "_comment_marital_status": "'never married' has to come before 'married'",
+    "marital_status": [
+      ["Never married", "never married"],
+      ["Married or partnered", "married|partner"],
+      ["Divorced, separated or widowed", "divorced|separated|widowed"]
+    ],
+    "health_insurance": [
+      ["No", ": no$"],
+      ["Yes", ": yes$"]
+    ],
+    "smoke_100_cigs": [
+      ["No", ": no$"],
+      ["Yes", ": yes$"]
+    ]
+  },
+  "model_features": {
+    "bmi": {
+      "sources": ["bmi_asof", "bmi_any"]
+    },
+    "race": {
+      "sources": ["race_group"],
+      "levels": {"White": "White"},
+      "other": "Other or no answer"
+    },
+    "ethnicity": {
+      "sources": ["ethnicity_group"],
+      "levels": {"Non-Hispanic": "Not Hispanic or Latino"},
+      "other": "Other or no answer"
+    },
+    "education": {
+      "sources": ["education_group_asof", "education_group_any"],
+      "levels": {"College graduate+": "College graduate or advanced degree"},
+      "other": "Other or no answer"
+    },
+    "marital_status": {
+      "sources": ["marital_status_group_asof", "marital_status_group_any"],
+      "levels": {
+        "Married or partnered": "Married or partnered",
+        "Divorced, separated or widowed": "Divorced, separated or widowed"
+      },
+      "other": "Never married or no answer"
+    },
+    "health_insurance": {
+      "sources": ["health_insurance_group_asof", "health_insurance_group_any"],
+      "levels": {"Yes": "Yes"},
+      "other": "No or no answer"
+    },
+    "smoke_100_cigs": {
+      "sources": ["smoke_100_cigs_group_asof", "smoke_100_cigs_group_any"],
+      "levels": {"Yes": "Yes"},
+      "other": "No or no answer"
+    }
+  }
+}

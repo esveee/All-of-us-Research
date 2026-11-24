@@ -1,0 +1,9 @@
+birth_year
+sex_at_birth
+bmi
+race
+ethnicity
+education
+marital_status
+health_insurance
+smoke_100_cigs
