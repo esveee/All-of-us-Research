@@ -1,6 +1,6 @@
 # All of Us Fitbit × EHR: longitudinal MDD/CVD prediction
 
-**Research-only starter pipeline.** This package provides Google BigQuery Standard SQL for authorized All of Us Researcher Workbench environments. It has **not been run against protected All of Us data** and must be checked against the actual mounted Curated Data Repository (CDR), permissions, billing and phenotype expectations.
+**Research-only starter pipeline.** This package provides Google BigQuery Standard SQL for authorized All of Us Researcher Workbench environments. It has **not been run against protected All of Us data** and must be checked against the actual mounted Curated Data Repository (CDR), permissions, billing and phenotype expectations. 
 
 ## Files
 
